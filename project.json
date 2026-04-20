@@ -1,0 +1,21 @@
+{
+  "overview": "A full-featured bus transit platform with dark mode, multilingual support, interactive route planning, notification history, and post-journey ratings and reviews.",
+  "features": [
+    "Dark/light mode toggle with persistent preference",
+    "Multilingual UI with English, Spanish, and French",
+    "Notification center with booking, cancellation, schedule, and promo alerts",
+    "Route planning tool with waypoints and saved routes",
+    "Bus route ratings and reviews after completed journeys"
+  ],
+  "category": "productivity",
+  "tags": [
+    "transit",
+    "bus",
+    "route-planning",
+    "notifications",
+    "i18n",
+    "dark-mode",
+    "ratings"
+  ],
+  "last_updated": "2026-04-20T06:41:18.342Z"
+}

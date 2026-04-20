@@ -1,0 +1,135 @@
+// Version: 1.0.0
+type BusRoute__1012398297 =
+  {
+    averageRating : Float;
+    description : Text;
+    destination : Text;
+    id : RouteId__594135611;
+    name : Text;
+    origin : Text;
+    totalRatings : Nat
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type DeliveryStatus__429335945 = {#delivered; #failed; #pending};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type JourneyId__7491612 = Nat;
+type JourneyStatus__637178269 = {#completed; #ongoing; #pending};
+type Journey__422839846 =
+  {
+    completedAt : ?Timestamp__301639476;
+    id : JourneyId__7491612;
+    routeId : RouteId__594135611;
+    scheduledAt : Timestamp__301639476;
+    status : JourneyStatus__637178269;
+    userId : UserId__158757552
+  };
+type Language__22065978 = {#EN; #ES; #FR};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type NotifPrefs__1036408458 =
+  {
+    bookingConfirm : Bool;
+    cancellation : Bool;
+    journeyReminder : Bool;
+    promo : Bool;
+    scheduleChange : Bool
+  };
+type NotificationId__307495059 = Nat;
+type NotificationType__908192046 =
+  {#BookingConfirm; #Cancellation; #JourneyReminder; #Promo; #ScheduleChange};
+type Notification__264708741 =
+  {
+    deliveryStatus : DeliveryStatus__429335945;
+    id : NotificationId__307495059;
+    isRead : Bool;
+    locale : Language__22065978;
+    message : Text;
+    notifType : NotificationType__908192046;
+    timestamp : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type ReviewId__496285678 = Nat;
+type Review__503090663 =
+  {
+    createdAt : Timestamp__301639476;
+    id : ReviewId__496285678;
+    isHidden : Bool;
+    journeyId : JourneyId__7491612;
+    rating : Nat;
+    reportCount : Nat;
+    routeId : RouteId__594135611;
+    text : Text;
+    updatedAt : Timestamp__301639476;
+    userId : UserId__158757552
+  };
+type RouteId__594135611 = Nat;
+type SavedRouteId__288029090 = Nat;
+type SavedRoute__293949781 =
+  {
+    createdAt : Timestamp__301639476;
+    destination : Text;
+    id : SavedRouteId__288029090;
+    name : Text;
+    startLocation : Text;
+    userId : UserId__158757552;
+    waypoints : [Waypoint__454311223]
+  };
+type Theme__229020192 = {#dark; #light};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserPrefs__571646322 =
+  {
+    language : Language__22065978;
+    notifPrefs : NotifPrefs__1036408458;
+    theme : Theme__229020192;
+    userId : UserId__158757552
+  };
+type Waypoint__454311223 = {lat : Float; lng : Float; name : Text};
+actor {
+  stable busRoutes :
+    {
+      var root : Node__46230540<RouteId__594135611, BusRoute__1012398297>;
+      var size : Nat__490723111
+    };
+  stable counters :
+    {
+      var nextJourneyId : Nat;
+      var nextNotifId : Nat;
+      var nextReviewId : Nat;
+      var nextSavedRouteId : Nat
+    };
+  stable journeys :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Journey__422839846]];
+      var elementIndex : Nat__490723111
+    };
+  stable notifications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Notification__264708741]];
+      var elementIndex : Nat__490723111
+    };
+  stable prefsMap :
+    {
+      var root : Node__46230540<UserId__158757552, UserPrefs__571646322>;
+      var size : Nat__490723111
+    };
+  stable reviews :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Review__503090663]];
+      var elementIndex : Nat__490723111
+    };
+  stable savedRoutes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?SavedRoute__293949781]];
+      var elementIndex : Nat__490723111
+    }
+};

@@ -1,0 +1,149 @@
+type Waypoint = 
+ record {
+   lat: float64;
+   lng: float64;
+   name: text;
+ };
+type UserPrefs = 
+ record {
+   language: Language;
+   notifPrefs: NotifPrefs;
+   theme: Theme;
+   userId: UserId;
+ };
+type UserId = principal;
+type Timestamp = int;
+type Theme = 
+ variant {
+   dark;
+   light;
+ };
+type SavedRouteId = nat;
+type SavedRoute = 
+ record {
+   createdAt: Timestamp;
+   destination: text;
+   id: SavedRouteId;
+   name: text;
+   startLocation: text;
+   userId: UserId;
+   waypoints: vec Waypoint;
+ };
+type RouteId = nat;
+type ReviewId = nat;
+type Review = 
+ record {
+   createdAt: Timestamp;
+   id: ReviewId;
+   isHidden: bool;
+   journeyId: JourneyId;
+   rating: nat;
+   reportCount: nat;
+   routeId: RouteId;
+   "text": text;
+   updatedAt: Timestamp;
+   userId: UserId;
+ };
+type NotificationType = 
+ variant {
+   BookingConfirm;
+   Cancellation;
+   JourneyReminder;
+   Promo;
+   ScheduleChange;
+ };
+type NotificationId = nat;
+type Notification = 
+ record {
+   deliveryStatus: DeliveryStatus;
+   id: NotificationId;
+   isRead: bool;
+   locale: Language;
+   message: text;
+   notifType: NotificationType;
+   timestamp: Timestamp;
+   userId: UserId;
+ };
+type NotifPrefs = 
+ record {
+   bookingConfirm: bool;
+   cancellation: bool;
+   journeyReminder: bool;
+   promo: bool;
+   scheduleChange: bool;
+ };
+type Language = 
+ variant {
+   EN;
+   ES;
+   FR;
+ };
+type JourneyStatus = 
+ variant {
+   completed;
+   ongoing;
+   pending;
+ };
+type JourneyId = nat;
+type Journey = 
+ record {
+   completedAt: opt Timestamp;
+   id: JourneyId;
+   routeId: RouteId;
+   scheduledAt: Timestamp;
+   status: JourneyStatus;
+   userId: UserId;
+ };
+type DeliveryStatus = 
+ variant {
+   delivered;
+   failed;
+   pending;
+ };
+type BusRoute = 
+ record {
+   averageRating: float64;
+   description: text;
+   destination: text;
+   id: RouteId;
+   name: text;
+   origin: text;
+   totalRatings: nat;
+ };
+service : {
+  clearReadNotifications: () -> ();
+  createJourney: (routeId: RouteId, scheduledAt: Timestamp) -> (JourneyId);
+  deleteSavedRoute: (routeId: SavedRouteId) -> (bool);
+  editReview: (reviewId: ReviewId, newRating: nat, newText: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  filterNotificationsByType: (notifType: NotificationType) ->
+   (vec Notification) query;
+  getBusRoute: (routeId: RouteId) -> (opt BusRoute) query;
+  getJourneyById: (journeyId: JourneyId) -> (opt Journey) query;
+  getMyJourneys: () -> (vec Journey) query;
+  getMyNotifications: () -> (vec Notification) query;
+  getMyPrefs: () -> (opt UserPrefs) query;
+  getMySavedRoutes: () -> (vec SavedRoute) query;
+  getReviewsByRoute: (routeId: RouteId) -> (vec Review) query;
+  getSavedRouteById: (routeId: SavedRouteId) -> (opt SavedRoute) query;
+  listBusRoutes: () -> (vec BusRoute) query;
+  logNotification: (userId: UserId, notifType: NotificationType, message:
+   text, locale: Language) -> (NotificationId);
+  markJourneyComplete: (journeyId: JourneyId) -> (bool);
+  markNotificationRead: (notifId: NotificationId) -> (bool);
+  reportReview: (reviewId: ReviewId) -> (bool);
+  savePrefs: (prefs: UserPrefs) -> ();
+  saveRoute: (name: text, startLocation: text, destination: text, waypoints:
+   vec Waypoint) -> (variant {
+                       err: text;
+                       ok: SavedRouteId;
+                     });
+  submitReview: (routeId: RouteId, journeyId: JourneyId, rating: nat, 
+   "text": text) -> (variant {
+                       err: text;
+                       ok: ReviewId;
+                     });
+}
